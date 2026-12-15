@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LinkedIn 2x/Week Content Planner & Calendar</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <header>
+      <div class="brand">
+        <h1>in • LinkedIn Content & Schedule Planner</h1>
+        <p>Plan your 2 weekly posts, track monthly consistency, and get reminders.</p>
+      </div>
+      <div class="header-actions">
+        <button class="outline" id="notifBtn" onclick="requestNotificationPermission()">🔔 Enable Notifications</button>
+        <button class="outline" onclick="testNotification()">Test Alert</button>
+        <button class="primary" onclick="downloadICS()">📅 Sync to Phone/Google Calendar</button>
+      </div>
+    </header>
+
+    <!-- 2-Days-A-Week Posting Rule Bar -->
+    <div class="schedule-bar">
+      <div class="schedule-controls">
+        <strong>Weekly Posting Days (2x/Week):</strong>
+        <select id="day1Select" onchange="saveScheduleRules()">
+          <option value="1">Monday</option>
+          <option value="2" selected>Tuesday</option>
+          <option value="3">Wednesday</option>
+          <option value="4">Thursday</option>
+          <option value="5">Friday</option>
+          <option value="6">Saturday</option>
+          <option value="0">Sunday</option>
+        </select>
+        <span>&</span>
+        <select id="day2Select" onchange="saveScheduleRules()">
+          <option value="1">Monday</option>
+          <option value="2">Tuesday</option>
+          <option value="3">Wednesday</option>
+          <option value="4">Thursday</option>
+          <option value="5" selected>Friday</option>
+          <option value="6">Saturday</option>
+          <option value="0">Sunday</option>
+        </select>
+        <span>at</span>
+        <input type="time" id="postTimeInput" value="10:00" onchange="saveScheduleRules()" />
+      </div>
+      <span class="badge-live" id="monthStats">0 / 8 Posts Done This Month</span>
+    </div>
+
+    <!-- Main Dashboard -->
+    <div class="grid-layout">
+      <!-- Left: Monthly Calendar Overview -->
+      <section class="panel">
+        <div class="cal-header">
+          <button onclick="changeMonth(-1)">← Prev</button>
+          <h2 id="monthYearLabel">Month Year</h2>
+          <button onclick="changeMonth(1)">Next →</button>
+        </div>
+
+        <div class="weekdays">
+          <div>Sun</div><div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div>
+        </div>
+        <div class="days-grid" id="daysGrid"></div>
+      </section>
+
+      <!-- Right: Post Topic Planner & To-Do Checklist -->
+      <aside class="panel">
+        <div class="section-title">
+          <span id="selectedDateLabel">Selected Date</span>
+          <span id="dayTypeBadge" class="day-type-badge"></span>
+        </div>
+
+        <div class="day-editor">
+          <input type="text" id="postTopicInput" placeholder="Post topic / hook (e.g., Data Analytics Case Study)..." />
+          <div class="editor-buttons">
+            <button class="primary" onclick="saveDayPost(false)">Save Topic</button>
+            <button class="outline" onclick="saveDayPost(true)">✓ Mark Published</button>
+          </div>
+        </div>
+
+        <div class="section-title">
+          <span>Content To-Do List</span>
+          <span class="todo-count" id="todoCount">0 tasks</span>
+        </div>
+
+        <form class="todo-form" onsubmit="addTodo(event)">
+          <input type="text" id="todoInput" placeholder="e.g., Export charts, write hook, add hashtags..." required />
+          <button type="submit" class="primary">Add</button>
+        </form>
+
+        <ul class="todo-list" id="todoList"></ul>
+      </aside>
+    </div>
+  </div>
+
+  <!-- In-App Notification Banner -->
+  <div class="toast" id="toastBox"></div>
+
+  <script src="script.js"></script>
+</body>
+          </html>
+          
